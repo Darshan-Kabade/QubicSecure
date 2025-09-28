@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QubicSecure - Intelligent Security for Smart Contracts</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts for Montserrat and Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Load Lucide Icons (used for feature cards and metrics) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Tailwind Configuration for Custom Colors and Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-blue': '#0F172A', // Dark primary background
+                        'deep-purple': '#170E3A', // Used for gradients/accents
+                        'teal-accent': '#2DD4BF', // Vibrant Teal for primary CTAs and accents
+                        'lime-accent': '#A7F3D0', // Subtle lime for glow/secondary accents
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        opensans: ['Open Sans', 'sans-serif'],
+                    },
+                    // Custom keyframes for glowing effect
+                    keyframes: {
+                        glow: {
+                            '0%, 100%': { 'box-shadow': '0 0 5px rgba(45, 212, 191, 0.4)' },
+                            '50%': { 'box-shadow': '0 0 15px rgba(45, 212, 191, 0.8), 0 0 30px rgba(45, 212, 191, 0.2)' },
+                        }
+                    },
+                    animation: {
+                        glow: 'glow 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom styles for the background geometric pattern -->
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #0F172A; /* Use deep-blue from config */
+        }
+        .header-bg {
+            /* Translucent dark background for sticky header */
+            backdrop-filter: blur(8px);
+            background-color: rgba(15, 23, 42, 0.8);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0F172A 0%, #170E3A 100%);
+            /* Add geometric, abstract pattern effect */
+            background-image: radial-gradient(circle at 100% 100%, #170E3A 0, transparent 40%),
+                              radial-gradient(circle at 0% 0%, #0F172A 0, transparent 40%);
+            background-size: 50% 50%;
+        }
+        .glow-icon {
+            text-shadow: 0 0 5px #2DD4BF;
+        }
+        .glow-button:hover {
+            animation: glow 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-deep-blue text-white min-h-screen">
+
+    <!-- 1. Website Header (Navigation) -->
+    <header id="header" class="sticky top-0 z-50 header-bg shadow-lg border-b border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo (Left) -->
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-accent glow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" />
+                    <path d="M12 7L7 10.5M12 7L17 10.5M12 7V12M12 12L7 15.5M12 12L17 15.5M12 22V17" />
+                </svg>
+                <span class="text-xl font-montserrat font-bold tracking-wider">Qubic<span class="text-teal-accent">Secure</span></span>
+            </div>
+
+            <!-- Navigation Links (Center - Hidden on Mobile) -->
+            <nav class="hidden lg:flex space-x-8 font-opensans text-sm font-medium">
+                <a href="#home" class="text-gray-300 hover:text-teal-accent transition duration-300">Home</a>
+                <a href="about.html" class="text-gray-300 hover:text-teal-accent transition duration-300">About Us</a>
+                <a href="#features" class="text-gray-300 hover:text-teal-accent transition duration-300">Features</a>
+                <a href="#how-it-works" class="text-gray-300 hover:text-teal-accent transition duration-300">How It Works</a>
+                <a href="#pricing" class="text-gray-300 hover:text-teal-accent transition duration-300">Pricing</a>
+                <a href="#contact" class="text-gray-300 hover:text-teal-accent transition duration-300">Contact</a>
+            </nav>
+
+            <!-- CTAs (Right) -->
+            <div class="flex space-x-3">
+                <!-- Login (Ghost Button) -->
+                <button id="login-btn" class="hidden sm:inline-block px-4 py-2 border border-gray-500 text-gray-300 rounded-lg hover:border-teal-accent hover:text-teal-accent transition duration-300 font-opensans">
+                    Login
+                </button>
+                <button id="signup-btn" class="hidden sm:inline-block px-4 py-2 border border-gray-500 text-gray-300 rounded-lg hover:border-teal-accent hover:text-teal-accent transition duration-300 font-opensans">
+                    Sign Up
+                </button>
+                <!-- Get Started Free (Primary Button - Teal) -->
+                <button class="px-5 py-2 bg-teal-accent text-deep-blue font-bold rounded-lg shadow-lg hover:bg-teal-400 transition duration-300 glow-button font-opensans">
+                    Get Started Free
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Homepage: Hero Section & Key Metrics -->
+        <section id="home" class="hero-gradient pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Hero Content -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-montserrat font-extrabold leading-tight tracking-tight mb-6 max-w-4xl mx-auto">
+                    Intelligent Security for <span class="text-teal-accent">Qubic Smart Contracts.</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 font-opensans mb-10 max-w-3xl mx-auto">
+                    Automate Risk Detection, Ensure Integrity, and deploy with confidence on the Qubic distributed ledger.
+                </p>
+                
+                <!-- Hero CTAs -->
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <!-- Get Started Free (Large Primary Button - Teal) -->
+                    <button class="px-10 py-4 bg-teal-accent text-deep-blue text-lg font-bold rounded-xl shadow-2xl shadow-teal-700/50 hover:bg-teal-400 transition duration-300 glow-button uppercase tracking-wider font-montserrat">
+                        Get Started Free
+                    </button>
+                    <!-- Learn More (Large Secondary/Ghost Button) -->
+                    <button class="px-10 py-4 border-2 border-white text-white text-lg font-semibold rounded-xl hover:bg-white hover:text-deep-blue transition duration-300 font-montserrat">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Section -->
+        <section class="bg-deep-purple py-12 border-t border-b border-gray-800">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    
+                    <!-- Metric 1: Value Secured -->
+                    <div class="p-4 rounded-lg">
+                        <i data-lucide="wallet" class="w-8 h-8 md:w-10 md:h-10 text-teal-accent mx-auto mb-2 glow-icon"></i>
+                        <div class="text-2xl md:text-4xl font-montserrat font-bold text-teal-accent">$100M+</div>
+                        <div class="text-sm md:text-base text-gray-400 font-opensans">Value Secured</div>
+                    </div>
+                    
+                    <!-- Metric 2: Accuracy Rate -->
+                    <div class="p-4 rounded-lg">
+                        <i data-lucide="target" class="w-8 h-8 md:w-10 md:h-10 text-teal-accent mx-auto mb-2 glow-icon"></i>
+                        <div class="text-2xl md:text-4xl font-montserrat font-bold text-teal-accent">99.9%</div>
+                        <div class="text-sm md:text-base text-gray-400 font-opensans">Detection Accuracy</div>
+                    </div>
+                    
+                    <!-- Metric 3: Contracts Scanned -->
+                    <div class="p-4 rounded-lg">
+                        <i data-lucide="shield-check" class="w-8 h-8 md:w-10 md:h-10 text-teal-accent mx-auto mb-2 glow-icon"></i>
+                        <div class="text-2xl md:text-4xl font-montserrat font-bold text-teal-accent">10K+</div>
+                        <div class="text-sm md:text-base text-gray-400 font-opensans">Contracts Scanned</div>
+                    </div>
+                    
+                    <!-- Metric 4: Scan Time -->
+                    <div class="p-4 rounded-lg">
+                        <i data-lucide="zap" class="w-8 h-8 md:w-10 md:h-10 text-teal-accent mx-auto mb-2 glow-icon"></i>
+                        <div class="text-2xl md:text-4xl font-montserrat font-bold text-teal-accent">&lt; 5 Min</div>
+                        <div class="text-sm md:text-base text-gray-400 font-opensans">Avg. Scan Time</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Homepage: Problem/Solution Section -->
+        <section id="how-it-works" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+                    
+                    <!-- Left Column: Problem -->
+                    <div class="p-8 bg-gray-800/30 rounded-2xl border-l-4 border-red-500 shadow-xl">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <i data-lucide="alert-triangle" class="w-10 h-10 text-red-500"></i>
+                            <h3 class="text-3xl font-montserrat font-bold text-white">
+                                The Manual Audit Bottleneck
+                            </h3>
+                        </div>
+                        <p class="text-gray-300 text-lg font-opensans">
+                            Traditional smart contract audits are slow, expensive, and struggle with the unique complexities of Qubic's distributed ledger technology, leaving critical vulnerabilities undetected and delaying crucial deployments.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Solution -->
+                    <div class="p-8 bg-gray-800/30 rounded-2xl border-l-4 border-teal-accent shadow-xl">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <i data-lucide="check-circle" class="w-10 h-10 text-teal-accent"></i>
+                            <h3 class="text-3xl font-montserrat font-bold text-white">
+                                Automated, Intelligent Qubic Security
+                            </h3>
+                        </div>
+                        <p class="text-gray-300 text-lg font-opensans">
+                            Our AI-powered framework delivers continuous, in-depth risk detection specifically engineered for Qubic, ensuring comprehensive coverage and actionable insights in real-time, drastically reducing time-to-market.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Homepage: Key Features Highlight -->
+        <section id="features" class="py-20 bg-deep-purple/20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-montserrat font-extrabold text-center mb-16">
+                    Unlock Unrivaled <span class="text-teal-accent">Qubic Contract Security</span>
+                </h2>
+
+                <!-- Feature Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1: AI-Driven Analysis -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-teal-accent transition duration-500 shadow-xl">
+                        <i data-lucide="brain" class="w-10 h-10 text-teal-accent mb-4 glow-icon"></i>
+                        <h3 class="text-xl font-montserrat font-bold mb-3">AI-Driven Vulnerability Detection</h3>
+                        <p class="text-gray-400 font-opensans">
+                            Leverage advanced machine learning to pinpoint subtle, complex vulnerabilities traditional tools often miss, specifically tailored for Qubic's architecture.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Real-time Monitoring -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-teal-accent transition duration-500 shadow-xl">
+                        <i data-lucide="eye" class="w-10 h-10 text-teal-accent mb-4 glow-icon"></i>
+                        <h3 class="text-xl font-montserrat font-bold mb-3">Continuous Real-time Monitoring</h3>
+                        <p class="text-gray-400 font-opensans">
+                            Keep your Qubic contracts under constant surveillance, receiving instant alerts for emerging threats or anomalous behavior right as they occur on the ledger.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Comprehensive Reports -->
+                    <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-teal-accent transition duration-500 shadow-xl">
+                        <i data-lucide="file-text" class="w-10 h-10 text-teal-accent mb-4 glow-icon"></i>
+                        <h3 class="text-xl font-montserrat font-bold mb-3">Actionable Audit Reports</h3>
+                        <p class="text-gray-400 font-opensans">
+                            Get detailed, easy-to-understand reports with clear remediation steps and proof-of-concept exploits for every finding, speeding up developer response time.
+                        </p>
+                    </div>
+                    
+                </div>
+
+                <!-- Explore All Features Button -->
+                <div class="text-center mt-12">
+                    <button class="px-8 py-3 border-2 border-gray-500 text-gray-300 font-semibold rounded-lg hover:border-teal-accent hover:text-teal-accent transition duration-300 font-opensans">
+                        Explore All Features
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Homepage: Final Call to Action (CTA) -->
+        <section class="py-20 bg-gradient-to-r from-deep-blue to-deep-purple">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-5xl font-montserrat font-extrabold text-white mb-4">
+                    Ready to Elevate Your Qubic Smart Contract Security?
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-300 font-opensans mb-10">
+                    Start safeguarding your decentralized applications today with intelligent automation.
+                </p>
+                <section id="pricing" class="py-20 bg-deep-blue/50">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-montserrat font-extrabold text-white mb-4">
+                Simple, Transparent <span class="text-teal-accent">Pricing</span>
+                </h2>
+                <p class="text-lg text-gray-400 font-opensans mb-12 max-w-2xl mx-auto">
+                Choose the plan that best fits your development needs. All plans include automated analysis and continuous monitoring.
+                </p>
+        
+                <div class="flex justify-center items-center space-x-4 mb-12">
+                <span class="text-gray-400 font-opensans">Monthly</span>
+                <label for="billing-toggle" class="inline-flex relative items-center cursor-pointer">
+                <input type="checkbox" id="billing-toggle" class="sr-only peer">
+                <div class="w-14 h-8 bg-gray-700 rounded-full peer peer-checked:bg-teal-accent after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
+                </label>
+                <span class="text-gray-400 font-opensans">Annually <span class="text-lime-accent text-sm ml-1">(Save 20%)</span></span>
+            </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            
+            <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 shadow-xl">
+                <h3 class="text-2xl font-montserrat font-bold text-teal-accent mb-2">Starter</h3>
+                <p class="text-gray-400 mb-6 font-opensans">Perfect for individual developers.</p>
+                <div class="text-white mb-6">
+                    <span class="text-4xl sm:text-5xl font-extrabold font-montserrat">$49</span>
+                    <span class="text-lg text-gray-400">/month</span>
+                </div>
+                <ul class="text-left space-y-4 text-gray-300 font-opensans mb-8">
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> 1 Contract Analysis</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> Basic Vulnerability Scan</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> Summary Report</li>
+                    <li class="flex items-center"><i data-lucide="x" class="w-5 h-5 mr-3 text-gray-500"></i> Continuous Monitoring</li>
+                    <li class="flex items-center"><i data-lucide="x" class="w-5 h-5 mr-3 text-gray-500"></i> API Access</li>
+                </ul>
+                <button class="w-full px-6 py-3 bg-teal-accent text-deep-blue font-bold rounded-lg hover:bg-teal-400 transition duration-300">
+                    Get Started
+                </button>
+            </div>
+            
+            <div class="bg-deep-purple p-10 rounded-2xl border-4 border-teal-accent shadow-2xl shadow-teal-700/30 transform scale-105 relative">
+                <span class="absolute top-0 right-0 px-4 py-1 text-sm font-semibold rounded-bl-lg rounded-tr-xl bg-teal-accent text-deep-blue">Most Popular</span>
+                <h3 class="text-3xl font-montserrat font-extrabold text-teal-accent mb-2">Pro</h3>
+                <p class="text-gray-300 mb-6 font-opensans">For growing projects and teams.</p>
+                <div class="text-white mb-6">
+                    <span class="text-5xl sm:text-6xl font-extrabold font-montserrat">$149</span>
+                    <span class="text-xl text-gray-300">/month</span>
+                </div>
+                <ul class="text-left space-y-4 text-gray-200 font-opensans mb-8">
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-lime-accent"></i> **Unlimited** Contract Analyses</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-lime-accent"></i> In-depth AI Analysis</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-lime-accent"></i> **Continuous Monitoring**</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-lime-accent"></i> Actionable Audit Reports</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-lime-accent"></i> **API Access**</li>
+                </ul>
+                <button class="w-full px-6 py-3 bg-white text-deep-blue font-bold rounded-lg hover:bg-gray-200 transition duration-300">
+                    Choose Plan
+                </button>
+            </div>
+            
+            <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 shadow-xl">
+                <h3 class="text-2xl font-montserrat font-bold text-teal-accent mb-2">Enterprise</h3>
+                <p class="text-gray-400 mb-6 font-opensans">Dedicated support for large organizations.</p>
+                <div class="text-white mb-6">
+                    <span class="text-4xl sm:text-5xl font-extrabold font-montserrat">Custom</span>
+                    <span class="text-lg text-gray-400">/quote</span>
+                </div>
+                <ul class="text-left space-y-4 text-gray-300 font-opensans mb-8">
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> Everything in Pro</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> Dedicated Account Manager</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> On-chain Reputation Monitoring</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> Custom Integrations</li>
+                    <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-3 text-teal-accent"></i> On-demand Audits</li>
+                </ul>
+                <button class="w-full px-6 py-3 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-deep-blue transition duration-300">
+                    Contact Sales
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-20 bg-gray-900">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-montserrat font-extrabold text-white mb-4">
+                    Get in <span class="text-teal-accent">Touch</span>
+                </h2>
+                <p class="text-lg text-gray-400 font-opensans mb-8">
+                    Have questions about our security services or need a custom plan? Our team is here to help.
+                </p>
+                <ul class="space-y-6 text-gray-300 font-opensans">
+                    <li class="flex items-start">
+                        <i data-lucide="mail" class="w-6 h-6 mr-4 text-teal-accent mt-1"></i>
+                        <div>
+                            <span class="font-bold block">Email Us:</span>
+                            <a href="mailto:contact@qubicsecure.com" class="hover:underline">contact@qubicsecure.com</a>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="map-pin" class="w-6 h-6 mr-4 text-teal-accent mt-1"></i>
+                        <div>
+                            <span class="font-bold block">Visit Our Office:</span>
+                            123 Main Street, Qubic City, 10101
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="phone" class="w-6 h-6 mr-4 text-teal-accent mt-1"></i>
+                        <div>
+                            <span class="font-bold block">Call Us:</span>
+                            +1 4563567888
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 shadow-xl">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Your Name</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Your Email</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Your Message</label>
+                        <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-teal-accent text-deep-blue font-bold rounded-lg hover:bg-teal-400 transition duration-300">
+                        Send Message
+                    </button>
+                    <p id="contact-message" class="text-center text-sm hidden mt-4"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+                
+                <!-- Final CTAs -->
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <!-- Start Your Free Trial (Large Primary Button - Teal) -->
+                    <button class="px-10 py-4 bg-teal-accent text-deep-blue text-lg font-bold rounded-xl shadow-2xl shadow-teal-700/50 hover:bg-teal-400 transition duration-300 glow-button uppercase tracking-wider font-montserrat">
+                        Start Your Free Trial
+                    </button>
+                    <!-- Request a Demo (Large Secondary/Ghost Button) -->
+                    <button class="px-10 py-4 border-2 border-white text-white text-lg font-semibold rounded-xl hover:bg-white hover:text-deep-blue transition duration-300 font-montserrat">
+                        Request a Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. Website Footer -->
+    <footer class="bg-gray-900 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-gray-700 pb-8 mb-8">
+                
+                <!-- Left Section: Logo & Copyright (Col 1 of 5) -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" />
+                        </svg>
+                        <span class="text-xl font-montserrat font-bold">Qubic<span class="text-teal-accent">Secure</span></span>
+                    </div>
+                    <p class="text-sm text-gray-500 font-opensans">© 2025 QubicSecure All rights reserved.</p>
+                </div>
+
+                <!-- Middle Section: Links (Cols 2, 3, 4 of 5) -->
+                <div class="space-y-4 md:space-y-0 md:col-span-3 grid grid-cols-3">
+                    <!-- Column 1: Product -->
+                    <div>
+                        <h4 class="text-lg font-montserrat font-semibold mb-3 text-white">Product</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#features" class="hover:text-teal-accent transition duration-300">Features</a></li>
+                            <li><a href="#how-it-works" class="hover:text-teal-accent transition duration-300">How It Works</a></li>
+                            <li><a href="#pricing" class="hover:text-teal-accent transition duration-300">Pricing</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Column 2: Company -->
+                    <div>
+                        <h4 class="text-lg font-montserrat font-semibold mb-3 text-white">Company</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-teal-accent transition duration-300">About Us</a></li>
+                            <li><a href="#" class="hover:text-teal-accent transition duration-300">Team</a></li>
+                            <li><a href="#" class="hover:text-teal-accent transition duration-300">Blog</a></li>
+                            <li><a href="#contact" class="hover:text-teal-accent transition duration-300">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Legal -->
+                    <div>
+                        <h4 class="text-lg font-montserrat font-semibold mb-3 text-white">Legal</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-teal-accent transition duration-300">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-teal-accent transition duration-300">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Right Section: Social Media Icons (Col 5 of 5) -->
+                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-start mt-6 md:mt-0">
+                    <div class="flex space-x-4">
+                        <!-- Twitter -->
+                        <a href="#" aria-label="Twitter" class="text-gray-400 hover:text-teal-accent transition duration-300">
+                            <i data-lucide="twitter" class="w-6 h-6"></i>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" aria-label="LinkedIn" class="text-gray-400 hover:text-teal-accent transition duration-300">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                        <!-- GitHub -->
+                        <a href="#" aria-label="GitHub" class="text-gray-400 hover:text-teal-accent transition duration-300">
+                            <i data-lucide="github" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Ensure icons are initialized by Lucide -->
+            <script>
+                lucide.createIcons();
+            </script>
+        </div>
+    </footer>
+    ...
+    </main>
+
+    <footer class="bg-gray-900 py-12 border-t border-gray-800">
+        ...
+    </footer>
+
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-deep-blue bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-sm border border-gray-700">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-montserrat font-bold text-white">Login</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-100 transition duration-300">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-400">Username</label>
+                    <input type="text" id="username" name="username" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent" placeholder="Enter your username">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-400">Password</label>
+                    <input type="password" id="password" name="password" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="w-full px-4 py-2 bg-teal-accent text-deep-blue font-bold rounded-lg hover:bg-teal-400 transition duration-300">
+                    Sign In
+                </button>
+                <p id="login-message" class="mt-4 text-center text-red-400 text-sm hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="fixed inset-0 z-50 hidden bg-deep-blue bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-sm border border-gray-700">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-montserrat font-bold text-white">Sign Up</h3>
+                <button id="close-signup-modal-btn" class="text-gray-400 hover:text-gray-100 transition duration-300">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form id="signup-form">
+                <div class="mb-4">
+                    <label for="new-username" class="block text-sm font-medium text-gray-400">Username</label>
+                    <input type="text" id="new-username" name="new-username" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent" placeholder="Choose a username">
+                </div>
+                <div class="mb-4">
+                    <label for="new-email" class="block text-sm font-medium text-gray-400">Email</label>
+                    <input type="email" id="new-email" name="new-email" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent" placeholder="Enter your email address">
+                </div>
+                <div class="mb-6">
+                    <label for="new-password" class="block text-sm font-medium text-gray-400">Password</label>
+                    <input type="password" id="new-password" name="new-password" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:border-teal-accent" placeholder="Create a password">
+                </div>
+                <button type="submit" class="w-full px-4 py-2 bg-teal-accent text-deep-blue font-bold rounded-lg hover:bg-teal-400 transition duration-300">
+                    Create Account
+                </button>
+                <p id="signup-message" class="mt-4 text-center text-red-400 text-sm hidden"></p>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
